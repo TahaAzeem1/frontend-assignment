@@ -1,0 +1,122 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.card {
+  background: $panel;
+  border: 1px solid $panelBorder;
+  border-radius: $radius;
+  padding: 16px;
+  box-shadow: $shadow;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* 8 -> 10 */
+
+  padding: 11px 16px; /* 10x14 -> 11x16 */
+  border-radius: 12px;
+
+  border: 1px solid $panelBorder;
+  background: rgba(255, 255, 255, 0.08);
+  color: $text;
+
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  @include focusRing;
+}
+
+/* button variants (minimal, spacing-focused) */
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn--danger {
+  background: rgba(255, 60, 60, 0.12);
+  border-color: rgba(255, 60, 60, 0.20);
+}
+
+/* Page header spacing */
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px; /* 12 -> 14 */
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 12px; /* 10 -> 12 */
+  flex-wrap: wrap;
+}
+
+/* Filters spacing */
+.filters {
+  margin-top: 12px; /* 10 -> 12 */
+  display: flex;
+  gap: 12px; /* 8 -> 12 */
+  flex-wrap: wrap;
+}
+
+/* Chips (tabs) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 14px; /* 8x12 -> 10x14 */
+  border-radius: 10px;
+
+  border: 1px solid $panelBorder;
+  background: rgba(255, 255, 255, 0.06);
+  color: $text;
+
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip.is-active {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.chip:focus-visible {
+  @include focusRing;
+}
+
+/* ✅ Cards list spacing below filters */
+.grid {
+  margin-top: 16px;
+}
+
+/* Card actions spacing (Toggle/Delete) */
+.card__row {
+  margin-top: 14px; /* 12 -> 14 */
+  display: flex;
+  gap: 16px; /* 12 -> 16 */
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+  }
+  .card__row .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,19 @@
+// Design tokens
+$bg: #0f172a;
+$panel: rgba(255, 255, 255, 0.06);
+$panelBorder: rgba(255, 255, 255, 0.12);
+
+$text: rgba(255, 255, 255, 0.92);
+$muted: rgba(255, 255, 255, 0.70);
+
+$primary: #ff4d4d;
+$primarySoft: rgba(255, 77, 77, 0.18);
+
+$radius: 14px;
+
+$shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+@mixin focusRing {
+  outline: 2px solid rgba(255, 77, 77, 0.55);
+  outline-offset: 2px;
+}

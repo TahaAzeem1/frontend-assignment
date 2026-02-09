@@ -1,0 +1,80 @@
+@use "./variables" as *;
+
+.card {
+  background: $panel;
+  border: 1px solid $panelBorder;
+  border-radius: $radius;
+  padding: 16px;
+  box-shadow: $shadow;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 14px;
+  border-radius: 12px;
+
+  border: 1px solid $panelBorder;
+  background: rgba(255, 255, 255, 0.08);
+  color: $text;
+
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btnPrimary {
+  background: $primarySoft;
+  border-color: rgba(255, 77, 77, 0.45);
+}
+
+.btnPrimary:hover {
+  background: rgba(255, 77, 77, 0.25);
+}
+
+.btn:focus-visible {
+  @include focusRing;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  border: 1px solid $panelBorder;
+  background: rgba(255, 255, 255, 0.06);
+  color: $text;
+}
+
+.input::placeholder {
+  color: $muted;
+}
+
+.input:focus-visible {
+  @include focusRing;
+}
+
+.muted {
+  color: $muted;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid $panelBorder;
+  background: rgba(255, 255, 255, 0.06);
+}
